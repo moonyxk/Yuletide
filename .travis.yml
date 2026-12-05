@@ -1,0 +1,20 @@
+language: java
+os: linux
+dist: noble
+jdk: openjdk25
+
+cache:
+  directories:
+    - $HOME/.gradle/caches
+    - $HOME/.gradle/wrapper
+
+env:
+  - MINECRAFT_VERSION=26.1.2 FABRIC_API_VERSION=0.155.3+26.1.2
+  - MINECRAFT_VERSION=26.2 FABRIC_API_VERSION=0.161.0+26.2
+  - MINECRAFT_VERSION=26.3 FABRIC_API_VERSION=0.166.2+26.3
+
+before_script:
+  - chmod +x ./gradlew
+
+script:
+  - ./gradlew --no-daemon test build -Pminecraft_version="$MINECRAFT_VERSION" -Pfabric_api_version="$FABRIC_API_VERSION"
